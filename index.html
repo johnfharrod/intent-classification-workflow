@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="An interactive NLP intent classification workspace for reviewing messages, assigning intent labels, tracking completed decisions, and reviewing quality flags."
+    />
+
+    <title>Intent Classification Workspace</title>
+    <link rel="icon" type="image/png" href="1000176213.png" />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <div class="brand-mark">IC</div>
+
+          <div>
+            <h1>IntentLab</h1>
+            <p>NLP review workspace</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Workspace navigation">
+          <button class="nav-item active" type="button" data-view="queue">
+            Review Queue
+          </button>
+
+          <button class="nav-item" type="button" data-view="completed">
+            Completed
+          </button>
+
+          <button class="nav-item" type="button" data-view="flags">
+            Quality Flags
+          </button>
+
+          <button class="nav-item" type="button" data-view="guidelines">
+            Guidelines
+          </button>
+        </nav>
+
+        <div class="sidebar-summary">
+          <p class="summary-label">Dataset progress</p>
+
+          <strong id="sidebarProgressText"> 0 of 10 completed </strong>
+
+          <div
+            class="sidebar-progress"
+            role="progressbar"
+            aria-label="Dataset progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <div id="sidebarProgressFill"></div>
+          </div>
+
+          <div class="sidebar-stats">
+            <span>
+              Reviewed
+              <strong id="sidebarReviewed">0</strong>
+            </span>
+
+            <span>
+              Remaining
+              <strong id="sidebarRemaining">10</strong>
+            </span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <!-- Review Queue View -->
+
+        <section id="queueView" class="workspace-view active-view">
+          <header class="topbar">
+            <div>
+              <p class="topbar-label">Active dataset</p>
+
+              <h2>Customer Support Intent Classification</h2>
+            </div>
+
+            <div class="reviewer-badge">
+              <span class="reviewer-avatar">JH</span>
+
+              <div>
+                <strong>John F. Harrod</strong>
+                <span>Reviewer</span>
+              </div>
+            </div>
+          </header>
+
+          <section class="workspace-grid">
+            <!-- Review Queue -->
+
+            <section class="queue-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="section-kicker">Review queue</p>
+
+                  <h3>Messages</h3>
+                </div>
+
+                <span id="queueCount" class="queue-count"> 10 items </span>
+              </div>
+
+              <div id="sampleList" class="sample-list"></div>
+            </section>
+
+            <!-- Main Review Area -->
+
+            <section class="review-panel">
+              <section class="message-toolbar">
+                <div>
+                  <p class="section-kicker">Current item</p>
+
+                  <h3 id="sampleId">INTENT-001</h3>
+                </div>
+
+                <span id="sampleStatus" class="status-pill pending">
+                  Pending
+                </span>
+              </section>
+
+              <article class="message-card">
+                <p class="message-label">User message</p>
+
+                <blockquote id="sampleText">Loading message...</blockquote>
+
+                <div class="message-meta">
+                  <span>
+                    Channel:
+                    <strong id="sampleChannel"> Chat </strong>
+                  </span>
+
+                  <span>
+                    Language:
+                    <strong>English</strong>
+                  </span>
+                </div>
+              </article>
+
+              <section class="guideline-card">
+                <div>
+                  <p class="section-kicker">Annotation guidance</p>
+
+                  <h3>Choose the user’s primary intent</h3>
+                </div>
+
+                <p>
+                  Select the label that best captures the main purpose of the
+                  message. Use the quality flags when more than one intent is
+                  present or the message is unclear.
+                </p>
+              </section>
+
+              <section class="history-card">
+                <div class="panel-heading">
+                  <div>
+                    <p class="section-kicker">Audit trail</p>
+
+                    <h3>Recent decisions</h3>
+                  </div>
+
+                  <button
+                    id="clearHistoryButton"
+                    class="text-button"
+                    type="button"
+                  >
+                    Clear
+                  </button>
+                </div>
+
+                <div class="history-table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Sample</th>
+                        <th>Intent</th>
+                        <th>Confidence</th>
+                        <th>Flags</th>
+                      </tr>
+                    </thead>
+
+                    <tbody id="historyTableBody">
+                      <tr>
+                        <td colspan="4">No classifications submitted yet.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </section>
+
+            <!-- Decision Panel -->
+
+            <aside class="decision-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="section-kicker">Decision panel</p>
+
+                  <h3>Classification</h3>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label>Intent label</label>
+
+                <div class="intent-list">
+                  <button
+                    type="button"
+                    class="intent-button"
+                    data-intent="Information Request"
+                  >
+                    Information Request
+                  </button>
+
+                  <button
+                    type="button"
+                    class="intent-button"
+                    data-intent="Action Request"
+                  >
+                    Action Request
+                  </button>
+
+                  <button
+                    type="button"
+                    class="intent-button"
+                    data-intent="Complaint"
+                  >
+                    Complaint
+                  </button>
+
+                  <button
+                    type="button"
+                    class="intent-button"
+                    data-intent="Feedback"
+                  >
+                    Feedback
+                  </button>
+
+                  <button
+                    type="button"
+                    class="intent-button"
+                    data-intent="Greeting"
+                  >
+                    Greeting
+                  </button>
+
+                  <button
+                    type="button"
+                    class="intent-button"
+                    data-intent="Cancellation"
+                  >
+                    Cancellation
+                  </button>
+
+                  <button
+                    type="button"
+                    class="intent-button"
+                    data-intent="Technical Support"
+                  >
+                    Technical Support
+                  </button>
+
+                  <button
+                    type="button"
+                    class="intent-button"
+                    data-intent="Other"
+                  >
+                    Other
+                  </button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="confidence">
+                  Confidence
+                  <strong id="confidenceValue"> 3 </strong>
+                  /5
+                </label>
+
+                <input id="confidence" type="range" min="1" max="5" value="3" />
+              </div>
+
+              <div class="flag-list">
+                <label class="flag-option">
+                  <input id="multiIntent" type="checkbox" />
+
+                  <span>
+                    <strong>Multi-intent</strong>
+                    More than one intent may apply
+                  </span>
+                </label>
+
+                <label class="flag-option">
+                  <input id="ambiguous" type="checkbox" />
+
+                  <span>
+                    <strong>Ambiguous</strong>
+                    Message requires reviewer judgment
+                  </span>
+                </label>
+              </div>
+
+              <div class="field-group">
+                <label for="reviewNotes"> Reviewer notes </label>
+
+                <textarea
+                  id="reviewNotes"
+                  rows="5"
+                  placeholder="Explain the reasoning behind your decision..."
+                ></textarea>
+              </div>
+
+              <p
+                id="statusMessage"
+                class="status-message"
+                aria-live="polite"
+              ></p>
+
+              <div class="decision-actions">
+                <button id="skipButton" class="secondary-button" type="button">
+                  Skip
+                </button>
+
+                <button id="submitButton" class="primary-button" type="button">
+                  Submit Decision
+                </button>
+              </div>
+
+              <div class="decision-summary">
+                <div>
+                  <span>Ambiguous</span>
+
+                  <strong id="ambiguousCount"> 0 </strong>
+                </div>
+
+                <div>
+                  <span>Multi-intent</span>
+
+                  <strong id="multiIntentCount"> 0 </strong>
+                </div>
+              </div>
+            </aside>
+          </section>
+        </section>
+
+        <!-- Completed View -->
+
+        <section id="completedView" class="workspace-view">
+          <header class="topbar">
+            <div>
+              <p class="topbar-label">Completed work</p>
+
+              <h2>Completed Classifications</h2>
+            </div>
+
+            <div class="reviewer-badge">
+              <span class="reviewer-avatar">JH</span>
+
+              <div>
+                <strong>John F. Harrod</strong>
+                <span>Reviewer</span>
+              </div>
+            </div>
+          </header>
+
+          <div class="page-view-card">
+            <p class="section-kicker">Classification archive</p>
+
+            <h2>Reviewed Messages</h2>
+
+            <p>
+              View messages that have already been classified, including their
+              intent labels and confidence scores.
+            </p>
+
+            <div id="completedList" class="standalone-list">
+              <p>No completed classifications yet.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quality Flags View -->
+
+        <section id="flagsView" class="workspace-view">
+          <header class="topbar">
+            <div>
+              <p class="topbar-label">Quality review</p>
+
+              <h2>Quality Flags</h2>
+            </div>
+
+            <div class="reviewer-badge">
+              <span class="reviewer-avatar">JH</span>
+
+              <div>
+                <strong>John F. Harrod</strong>
+                <span>Reviewer</span>
+              </div>
+            </div>
+          </header>
+
+          <div class="page-view-card">
+            <p class="section-kicker">Flagged records</p>
+
+            <h2>Ambiguous and Multi-Intent Items</h2>
+
+            <p>
+              Review records marked as ambiguous or containing more than one
+              possible intent.
+            </p>
+
+            <div id="flaggedList" class="standalone-list">
+              <p>No quality flags yet.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Guidelines View -->
+
+        <section id="guidelinesView" class="workspace-view">
+          <header class="topbar">
+            <div>
+              <p class="topbar-label">Annotation policy</p>
+
+              <h2>Intent Classification Guidelines</h2>
+            </div>
+
+            <div class="reviewer-badge">
+              <span class="reviewer-avatar">JH</span>
+
+              <div>
+                <strong>John F. Harrod</strong>
+                <span>Reviewer</span>
+              </div>
+            </div>
+          </header>
+
+          <div class="page-view-card">
+            <p class="section-kicker">Label definitions</p>
+
+            <h2>Classification Guide</h2>
+
+            <p>
+              Use these definitions to assign the most appropriate primary
+              intent to each message.
+            </p>
+
+            <div class="guideline-list">
+              <article>
+                <h3>Information Request</h3>
+
+                <p>
+                  Use when the user requests facts, details, operating hours,
+                  availability, status information, or general information.
+                </p>
+              </article>
+
+              <article>
+                <h3>Action Request</h3>
+
+                <p>
+                  Use when the user asks for a specific action, such as sending
+                  a document, changing information, or processing a request.
+                </p>
+              </article>
+
+              <article>
+                <h3>Complaint</h3>
+
+                <p>
+                  Use when the user expresses dissatisfaction, frustration, or a
+                  negative service experience.
+                </p>
+              </article>
+
+              <article>
+                <h3>Feedback</h3>
+
+                <p>
+                  Use when the user shares an opinion, evaluation, suggestion,
+                  or reaction without primarily requesting an action.
+                </p>
+              </article>
+
+              <article>
+                <h3>Greeting</h3>
+
+                <p>
+                  Use for greetings, introductions, conversational openings, and
+                  simple social acknowledgements.
+                </p>
+              </article>
+
+              <article>
+                <h3>Cancellation</h3>
+
+                <p>
+                  Use when the user wants to cancel a subscription, account,
+                  booking, order, or service.
+                </p>
+              </article>
+
+              <article>
+                <h3>Technical Support</h3>
+
+                <p>
+                  Use when the user reports a technical issue, error, crash,
+                  malfunction, login problem, or software failure.
+                </p>
+              </article>
+
+              <article>
+                <h3>Other</h3>
+
+                <p>
+                  Use only when none of the available intent labels accurately
+                  represents the primary purpose of the message.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
